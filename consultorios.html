@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Consultorio Médico Inteligente</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f9ff;
+color:#333;
+}
+
+header{
+background:linear-gradient(135deg,#00b4db,#0083b0);
+color:white;
+padding:25px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+header h1{
+font-size:2.3rem;
+}
+
+.hero{
+height:450px;
+background:url('https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.hero-content{
+background:rgba(0,0,0,.55);
+padding:30px;
+border-radius:20px;
+color:white;
+text-align:center;
+}
+
+.hero-content h2{
+font-size:2rem;
+margin-bottom:10px;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:40px 0;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+margin-bottom:50px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-body{
+padding:20px;
+}
+
+.card-body h3{
+color:#0083b0;
+margin-bottom:10px;
+}
+
+.precio{
+font-size:1.3rem;
+font-weight:bold;
+color:#28a745;
+margin:10px 0;
+}
+
+.btn{
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn-carrito{
+background:#00b4db;
+color:white;
+}
+
+.btn-carrito:hover{
+background:#0083b0;
+}
+
+.formulario{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+margin-bottom:40px;
+}
+
+.formulario h2{
+margin-bottom:20px;
+color:#0083b0;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:8px;
+margin-bottom:18px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.carrito{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.carrito h2{
+color:#0083b0;
+margin-bottom:15px;
+}
+
+#listaCarrito li{
+margin:10px 0;
+}
+
+.total{
+font-size:1.4rem;
+font-weight:bold;
+margin-top:15px;
+color:#28a745;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+padding:15px 25px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.whatsapp:hover{
+background:#1da851;
+}
+
+.atras{
+position:fixed;
+top:20px;
+left:20px;
+background:#ff9800;
+color:white;
+padding:12px 18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+z-index:1000;
+}
+
+footer{
+margin-top:50px;
+background:#0083b0;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+</head>
+<body>
+
+<button class="atras" onclick="history.back()">⬅ Atrás</button>
+
+<header>
+<h1>🏥 Consultorio Médico Inteligente</h1>
+<p>Atención médica moderna y segura</p>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h2>Tu salud es nuestra prioridad</h2>
+<p>Reserva tu cita médica en línea</p>
+</div>
+</section>
+
+<div class="container">
+
+<h2 style="text-align:center;margin-bottom:30px;color:#0083b0;">
+Servicios Médicos
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80">
+<div class="card-body">
+<h3>Consulta General</h3>
+<p>Evaluación médica integral.</p>
+<div class="precio">$20</div>
+<button class="btn btn-carrito" onclick="agregarCarrito('Consulta General',20)">
+Agregar
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=1000&q=80">
+<div class="card-body">
+<h3>Pediatría</h3>
+<p>Atención especializada para niños.</p>
+<div class="precio">$25</div>
+<button class="btn btn-carrito" onclick="agregarCarrito('Pediatría',25)">
+Agregar
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1000&q=80">
+<div class="card-body">
+<h3>Control Médico</h3>
+<p>Seguimiento y chequeos.</p>
+<div class="precio">$15</div>
+<button class="btn btn-carrito" onclick="agregarCarrito('Control Médico',15)">
+Agregar
+</button>
+</div>
+</div>
+
+</div>
+
+<div class="formulario">
+
+<h2>📅 Reservar Cita Médica</h2>
+
+<input type="text" id="nombre" placeholder="Nombre del paciente">
+
+<label>Fecha de nacimiento</label>
+<input type="date" id="nacimiento">
+
+<label>Fecha de consulta</label>
+<input type="date" id="fecha">
+
+<label>Hora de consulta</label>
+<input type="time" id="hora">
+
+<textarea id="motivo" placeholder="Motivo de consulta"></textarea>
+
+</div>
+
+<div class="carrito">
+
+<h2>🛒 Carrito de Servicios</h2>
+
+<ul id="listaCarrito"></ul>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button class="whatsapp" onclick="enviarWhatsApp()">
+Enviar Reserva por WhatsApp
+</button>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Consultorio Médico Inteligente
+</footer>
+
+<script>
+
+let carrito=[];
+let total=0;
+
+function agregarCarrito(servicio,precio){
+
+carrito.push({
+servicio,
+precio
+});
+
+total += precio;
+
+actualizarCarrito();
+}
+
+function actualizarCarrito(){
+
+let lista=document.getElementById("listaCarrito");
+
+lista.innerHTML="";
+
+carrito.forEach(item=>{
+
+let li=document.createElement("li");
+
+li.innerHTML=`${item.servicio} - $${item.precio}`;
+
+lista.appendChild(li);
+
+});
+
+document.getElementById("total").innerText=total;
+}
+
+function enviarWhatsApp(){
+
+let nombre=document.getElementById("nombre").value;
+let nacimiento=document.getElementById("nacimiento").value;
+let fecha=document.getElementById("fecha").value;
+let hora=document.getElementById("hora").value;
+let motivo=document.getElementById("motivo").value;
+
+if(nombre==""){
+alert("Ingrese el nombre del paciente");
+return;
+}
+
+let servicios="";
+
+carrito.forEach(item=>{
+servicios += "- "+item.servicio+" ($"+item.precio+")%0A";
+});
+
+let mensaje=
+"🏥 CONSULTORIO MÉDICO INTELIGENTE%0A%0A"+
+"👤 Paciente: "+nombre+"%0A"+
+"🎂 Fecha Nacimiento: "+nacimiento+"%0A"+
+"📅 Fecha Consulta: "+fecha+"%0A"+
+"⏰ Hora Consulta: "+hora+"%0A"+
+"📝 Motivo: "+motivo+"%0A%0A"+
+"🛒 Servicios:%0A"+
+servicios+
+"%0A💲 Total: $"+total;
+
+window.open(
+"https://wa.me/593981481079?text="+mensaje,
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+</html>
